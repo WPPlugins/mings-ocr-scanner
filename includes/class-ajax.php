@@ -50,10 +50,12 @@ class Ajax {
 
 		// 3. Get webhook URL (we will add settings later)
 		$webhook_url = get_option('smart_ocr_webhook_url', '');
+		
+		$token = get_option('smart_ocr_webhook_bearer_token', '');
 
 		// 4. Send webhook immediately
 		if (!empty($webhook_url)) {
-			Webhook::send($id, $data, $webhook_url);
+			Webhook::send($id, $data, $webhook_url, $token);
 		}
 
 		wp_send_json_success([
@@ -67,6 +69,8 @@ class Ajax {
 		check_ajax_referer('smart_ocr_nonce', 'nonce');
 
 		$url = get_option('smart_ocr_webhook_url', '');
+		
+		$token = get_option('smart_ocr_webhook_bearer_token', '');
 
 		if (empty($url)) {
 			wp_send_json_error(['message' => 'Webhook URL not set']);
@@ -79,7 +83,10 @@ class Ajax {
 		];
 
 		$response = wp_remote_post($url, [
-			'headers' => ['Content-Type' => 'application/json'],
+		    'headers' => [
+				'Authorization' => 'Bearer ' . $token,
+				'Content-Type'  => 'application/json',
+            ],
 			'body' => wp_json_encode($payload)
 		]);
 
@@ -132,12 +139,14 @@ class Ajax {
 
 		$url = get_option('smart_ocr_webhook_url', '');
 
+        $token = get_option('smart_ocr_webhook_bearer_token', '');
+
 		if (empty($url)) {
 			wp_send_json_error(['message' => 'Webhook not set']);
 		}
 
 		// CLEAN STRUCTURE NOW
-		$result = \SmartOCR\Webhook::send($id, $scan, $url);
+		$result = \SmartOCR\Webhook::send($id, $scan, $url, $token);
 
 		wp_send_json_success([
 			'status' => $result ? 'sent' : 'failed'
@@ -174,10 +183,12 @@ class Ajax {
 
 		// 3. Get webhook URL (we will add settings later)
 		$webhook_url = get_option('smart_ocr_webhook_url', '');
+		
+		$token = get_option('smart_ocr_webhook_bearer_token', '');
 
 		// 4. Send webhook immediately
 		if (!empty($webhook_url)) {
-			Webhook::send($id, $data, $webhook_url);
+			Webhook::send($id, $data, $webhook_url, $token);
 		}
 
 		wp_send_json_success([
@@ -224,13 +235,15 @@ class Ajax {
 		}
 
 		$url = get_option('smart_ocr_webhook_url', '');
+		
+		$token = get_option('smart_ocr_webhook_bearer_token', '');
 
 		if (empty($url)) {
 			wp_send_json_error(['message' => 'Webhook not set']);
 		}
 
 		// CLEAN STRUCTURE NOW
-		$result = \SmartOCR\Webhook::send($id, $scan, $url);
+		$result = \SmartOCR\Webhook::send($id, $scan, $url, $token);
 
 		wp_send_json_success([
 			'status' => $result ? 'sent' : 'failed'

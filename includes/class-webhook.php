@@ -6,19 +6,20 @@ defined('ABSPATH') || exit;
 
 class Webhook {
 
-	public static function send($scan_id, $scan, $webhook_url = '') {
+	public static function send($scan_id, $scan, $webhook_url = '', $token = '') {
 
 		if (empty($webhook_url)) {
 			return false;
 		}
 
-		// 👇 USE CENTRAL JSON BUILDER
+		// USE CENTRAL JSON BUILDER
 		$payload = JSON::build_payload($scan);
 
 		$response = wp_remote_post($webhook_url, [
-			'headers' => [
-				'Content-Type' => 'application/json'
-			],
+		    'headers' => [
+				'Authorization' => 'Bearer ' . $token,
+				'Content-Type'  => 'application/json',
+            ],
 			'body' => JSON::encode($payload),
 			'timeout' => 15
 		]);

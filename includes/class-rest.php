@@ -34,12 +34,19 @@ class REST {
      * Simple token auth (upgrade later to OAuth/JWT)
      */
     public function auth($request) {
+		$nonce = $request->get_header('X-WP-Nonce');
 
-        $token = $request->get_header('x-smart-ocr-token');
+		if (!wp_verify_nonce($nonce, 'wp_rest')) {
+			return false;
+		}
 
-        $saved = get_option('smart_ocr_api_token', '');
+		return current_user_can('manage_options');
+	
+        //$token = $request->get_header('x-smart-ocr-token');
 
-        return !empty($saved) && hash_equals($saved, $token);
+        //$saved = get_option('smart_ocr_api_token', '');
+        //error_log("token: " . $token . ", saved: " . $saved);
+        //return !empty($saved) && hash_equals($saved, $token);
     }
 	
 	public function scan_image($request) {

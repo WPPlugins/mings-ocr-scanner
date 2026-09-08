@@ -1,0 +1,160 @@
+.smart-ocr-pagination {
+    margin-top: 15px;
+}
+
+.smart-ocr-pagination .page-numbers {
+    display: inline-block;
+    padding: 6px 10px;
+    margin: 0 2px;
+    border: 1px solid #ddd;
+    background: #fff;
+    text-decoration: none;
+}
+
+.smart-ocr-pagination .page-numbers.current {
+    background: #2271b1;
+    color: #fff;
+    border-color: #2271b1;
+}
+
+#scanner {
+	text-align:center !important;	
+}
+
+#videoContainer {
+    position: relative;
+	text-align:center !important;
+}
+
+#video {
+	display:inline !important;	
+	width: 100% !important;
+    height: 100% !important;
+}
+
+#previewCanvas {
+	width: 100% !important;
+    height: 100% !important;	
+}
+
+.ocr-toast {
+	display:inline !important;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    background: rgba(0,0,0,0.75);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    z-index: 999;
+    pointer-events: none;
+}
+
+.ocr-toast.show {
+    opacity: 1;
+}
+
+#smart-ocr-dropzone {
+    width: 100%;
+    max-width: 500px;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: #fafafa;
+    border: 2px dashed #ccc;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 15px;
+    transition: 0.2s;
+}
+
+#smart-ocr-dropzone:hover {
+    border-color: #2271b1;
+    background: #f0f6fc;
+}
+
+#smart-ocr-progress {
+    margin-top: 15px;
+}
+
+#smart-ocr-progress2 {
+    margin-top: 15px;
+}
+
+
+.smart-ocr-shortcode {
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+}
+
+#smart-ocr-preview img {
+    margin-top: 15px;
+    max-width: 400px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#smart-ocr-output {
+    font-family: monospace;
+    font-size: 12px;
+}
+
+/* begin of section 2: auto scan using API */
+#smart-ocr-dropzone-for-api {
+    width: 100%;
+    max-width: 500px;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: #fafafa;
+    border: 2px dashed #ccc;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 15px;
+    transition: 0.2s;
+}
+
+#smart-ocr-dropzone-for-api:hover {
+    border-color: #2271b1;
+    background: #f0f6fc;
+}
+
+#smart-ocr-progress-for-api {
+    margin-top: 15px;
+}
+
+
+/* end of section 2: auto scan using API */
+
+/* begin of section 3: auto scan using tesseract.js */
+#jsScanner {
+	text-align:center !important;	
+}
+
+#jsVideoContainer {
+    position: relative;
+	text-align:center !important;
+}
+
+#jsvideo {
+	display:inline !important;	
+	width: 100% !important;
+    height: 100% !important;
+}
+
+#previewCanvasForAutoJsScan {
+	width: 100% !important;
+    height: 100% !important;	
+}
+/* end of section 3: auto scan using tesseract.js */

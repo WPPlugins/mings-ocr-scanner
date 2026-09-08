@@ -66,7 +66,7 @@ class Ajax {
 		
 	public function test_webhook() {
 
-		check_ajax_referer('smart_ocr_nonce', 'nonce');
+		check_ajax_referer('smart_ocr_settings_nonce', 'nonce');
 
 		$url = get_option('smart_ocr_webhook_url', '');
 		
@@ -101,7 +101,6 @@ class Ajax {
 	}
 	
 	public function get_scan() {
-
 		check_ajax_referer('smart_ocr_nonce', 'nonce');
 
 		global $wpdb;

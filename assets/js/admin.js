@@ -1,23 +1,4 @@
-jQuery(function ($) {
-	jQuery('#smart-ocr-test-webhook').on('click', function () {
-        jQuery('#smart-ocr-test-result').text('Sending...');
-
-        jQuery.post(SmartOCR.ajax, {
-            action: 'smart_ocr_test_webhook',
-            nonce: SmartOCR.nonce
-        }, function (res) {
-            if (res.success) {
-                jQuery('#smart-ocr-test-result').text(
-                    JSON.stringify(res.data, null, 2)
-                );
-            } else {
-                jQuery('#smart-ocr-test-result').text(
-                    'Error: ' + res.data.message
-                );
-            }
-        });
-    });
-	
+jQuery(function ($) {	
     const fileInput = $('#smart-ocr-file');
     const dropzone = $('#smart-ocr-dropzone');
     const ocrImg = $('#smart-ocr-img');

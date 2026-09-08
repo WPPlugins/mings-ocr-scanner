@@ -126,7 +126,7 @@ class Admin {
 						<th>Field 5</th>
 						<th>Field 6</th>																														
 						<th>Confidence</th>
-						<th>Status</th>
+						<th>Webhook Status</th>
 						<th>Date</th>
 						<!-- <th>Actions</th>  -->
 					</tr>
@@ -232,46 +232,67 @@ class Admin {
 		if (!in_array($hook, $allowed_pages, true)) {
 			return;
 		}
+		
+		if($hook === 'toplevel_page_mings-ocr-scanner') {
+			wp_enqueue_script(
+				'tesseract',
+				SMART_OCR_URL . 'assets/js/tesseract.min.js',
+				[],
+				null,
+				true
+			);
+			
+			wp_enqueue_script(
+				'smart-ocr-js',
+				SMART_OCR_URL . 'assets/js/admin.min.js',
+				['jquery', 'tesseract'], // IMPORTANT dependency
+				SMART_OCR_VERSION,
+				true
+			);
+			
+			// Pass absolute URLs directly to JavaScript
+			wp_localize_script( 'smart-ocr-js', 'WP_Tesseract_Data', array(
+				'workerPath' => plugin_dir_url( dirname( __FILE__ ) ) . 'assets/js/worker.min.js',
+				'corePath'   => plugin_dir_url( dirname( __FILE__ ) ) . 'assets/js/',
+				'langPath'   => plugin_dir_url( dirname( __FILE__ ) ) . 'assets/js/',
+			));
 
-        wp_enqueue_script(
-            'tesseract',
-			SMART_OCR_URL . 'assets/js/tesseract.min.js',
-            [],
-            null,
-            true
-        );
-		
-		wp_enqueue_script(
-			'smart-ocr-js',
-			SMART_OCR_URL . 'assets/js/admin.min.js',
-			['jquery', 'tesseract'], // IMPORTANT dependency
-			SMART_OCR_VERSION,
-			true
-		);
-		
-		// Pass absolute URLs directly to JavaScript
-		wp_localize_script( 'smart-ocr-js', 'WP_Tesseract_Data', array(
-			'workerPath' => plugin_dir_url( dirname( __FILE__ ) ) . 'assets/js/worker.min.js',
-			'corePath'   => plugin_dir_url( dirname( __FILE__ ) ) . 'assets/js/',
-			'langPath'   => plugin_dir_url( dirname( __FILE__ ) ) . 'assets/js/',
-		));
+			/*wp_enqueue_script(
+				'smart-ocr-js',
+				SMART_OCR_URL . 'assets/js/scanner.js',
+				['jquery', 'tesseract'],
+				SMART_OCR_VERSION,
+				true
+			);*/
+			
+			wp_enqueue_script(
+				'opencv',
+				SMART_OCR_URL . 'assets/js/opencv.js',
+				[],
+				SMART_OCR_VERSION,
+				true
+			);
+			
+			wp_localize_script('smart-ocr-js', 'SmartOCR', [
+				'ajax' => admin_url('admin-ajax.php'),
+				'nonce' => wp_create_nonce('smart_ocr_nonce'),
+				'restNonce'  => wp_create_nonce('wp_rest'),
+			]);
+		}elseif($hook === 'mings-ocr-scanner_page_mings-ocr-scanner-settings') {
+			wp_enqueue_script(
+				'smart-ocr-js-settings',
+				SMART_OCR_URL . 'assets/js/setting.js',
+				['jquery'],
+				SMART_OCR_VERSION,
+				true
+			);
+			
+			wp_localize_script('smart-ocr-js-settings', 'SmartOCRSettings', [
+				'ajax' => admin_url('admin-ajax.php'),
+				'nonce' => wp_create_nonce('smart_ocr_settings_nonce'),		
+			]);
+		}		
 
-        /*wp_enqueue_script(
-            'smart-ocr-js',
-            SMART_OCR_URL . 'assets/js/scanner.js',
-            ['jquery', 'tesseract'],
-            SMART_OCR_VERSION,
-            true
-        );*/
-		
-		wp_enqueue_script(
-			'opencv',
-			SMART_OCR_URL . 'assets/js/opencv.js',
-			[],
-			SMART_OCR_VERSION,
-			true
-		);
-		
 		wp_enqueue_style(
 			'smart-ocr-admin',
 			SMART_OCR_URL . 'assets/css/admin.css',
@@ -279,10 +300,6 @@ class Admin {
 			SMART_OCR_VERSION
 		);
 
-        wp_localize_script('smart-ocr-js', 'SmartOCR', [
-            'ajax' => admin_url('admin-ajax.php'),
-            'nonce' => wp_create_nonce('smart_ocr_nonce'),
-			'restNonce'  => wp_create_nonce('wp_rest'),
-        ]);
+        
     }
 }

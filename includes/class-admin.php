@@ -185,6 +185,79 @@ class Admin {
 
 		<?php
 	}
+	
+	public function gopro_page() {	
+		?>
+
+		<div class="wrap">
+			<h1>Go Pro</h1>
+            <h2>
+            Ming's OCR Scanner Pro can do two things. First, scan documents using Tesseract.js or server-side Tesseract OCR, extract text, convert it into structured JSON, save scanned data to WordPress, or send it to a webhook. Second, every 300ms, camera scans objects to extract text, save to database, send to webhook. It can also find typo from the extracted text and give suggestions.
+			</h2>
+			<h2>
+			The plugin supports both browser-based OCR using Tesseract.js and server-side OCR using the Tesseract executable. Extracted text can be saved into the WordPress database or sent to an external application through a webhook.
+			</h2>
+			
+			<h2>
+			Typical use cases:<br/>
+            1. Expiration Date Validation:<br/>
+               Automatically verify product expiration dates on labels as products move along a conveyor belt.<br/><br/>
+
+            2. Product Label Spell Checking:<br/>
+               Automatically detect spelling errors and typos on product labels during conveyor belt inspection.<br/>
+            </h2>
+			
+			<h2>
+			Features include:<br/>
+			
+            * Use Webcam or cellphone camera to scan product labels to check if expiration date is correct. If not correct, you can choose to show alert, send email, text messaging, save to database, save to log file.<br/>
+            * Find typo from the extracted text and give suggestions. If not correct, you can choose to show alert, send email, text messaging, save to database, save to log file.<br/>
+			* Browser-based OCR powered by Tesseract.js<br/>
+			* Optional server-side OCR using Tesseract<br/>
+			* Image upload support<br/>
+			* Automatic document detection<br/>
+			* Convert OCR text into structured JSON<br/>
+			* Save scan history in WordPress<br/>
+			* Send OCR results to any webhook<br/>
+			* REST API for custom integrations<br/>
+			* Mobile-friendly scanning interface<br/>
+			</h2>
+			
+			<h2>
+			Perfect for:<br/>
+
+            * Plant product label expiration date monitoring. If date is wrong, you can choose to show alert, send email, text messaging, save to database, save to log file<br/>
+			* Registration forms<br/>
+			* Receipts<br/>
+			* Invoices<br/>
+			* Business cards<br/>
+			* Paper forms<br/>
+			* Printed documents<br/>
+			</h2>
+            <hr/>
+			<p>
+            <h2 style="color:red;">Demo URL:</h2>
+
+
+			<a class="button button-primary" id="demo" href="https://mingsitservicesfree.infinityfreeapp.com/wp-admin/admin.php?page=mings-ocr-scanner-pro" target="_blank">
+			https://mingsitservicesfree.infinityfreeapp.com/wp-admin/admin.php?page=mings-ocr-scanner-pro
+			</a>
+			<br/>username: test
+			<br/>password: test
+			</p>			
+			<br/>
+			
+			<a class="button button-primary" id="go_pro" href="https://www.codester.com/items/79815/ocr-scanner-pro" target="_blank" style="padding:0px;">				
+				  <img
+					src="<?php echo esc_url(plugins_url('../assets/images/banner_pro.png', __FILE__)); ?>"
+					alt="Ming's OCR Scanner Pro"
+					width="600"><br/>
+					<p>Know more about the pro version plugin: OCR Scanner Pro</p>
+			</a>
+		</div>
+
+		<?php
+	}
 
     public function menu() {
 
@@ -214,6 +287,15 @@ class Admin {
 			'manage_options',
 			'mings-ocr-scanner-history',
 			[$this, 'history_page']
+		);
+		
+		add_submenu_page(
+			'mings-ocr-scanner',
+			'Go Pro',
+			'Go Pro',
+			'manage_options',
+			'mings-ocr-scanner-gopro',
+			[$this, 'gopro_page']
 		);
     }
 

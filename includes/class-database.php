@@ -42,7 +42,7 @@ class Database {
 
             created_at DATETIME NOT NULL,
 
-            PRIMARY KEY (id)
+            PRIMARY KEY  (id)
 
         ) {$charset_collate};";
 

@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Ming's OCR Scanner
  * Plugin URI: 
- * Description: Scan documents using tesseract.min.js or server side tesseract, extract text, convert to structured JSON, save to WordPress or send to a webhook.
- * Version: 1.0.3
+ * Description: Scan documents using tesseract.min.js or server side tesseract, extract text, convert to structured JSON, save to WordPress or send to a webhook. No third party API is used in this plugin. Your data is safe, not shared with anyone else. Your data got its own privacy. For best privacy, create a localhost WordPress website inside your company's intranet or your home computer, install this plugin and use it to do OCR scan.
+ * Version: 1.0.4
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: v20202020

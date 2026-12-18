@@ -4,7 +4,7 @@ Tags: ocr, tesseract, document scanner, text recognition, webhook, forms, ai
 Requires at least: 6.6
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,8 @@ Scan documents using Tesseract.js or server-side Tesseract OCR, extract text, co
 Ming's OCR Scanner lets users scan printed documents directly from a browser or upload an image for OCR processing.
 
 The plugin supports both browser-based OCR using Tesseract.js and server-side OCR using the Tesseract executable. Extracted text can be saved into the WordPress database or sent to an external application through a webhook.
+
+No third party API is used in this plugin. Your data is safe, not shared with anyone else. Your data got its own privacy. For best privacy, create a localhost WordPress website inside your company's intranet or your home computer, install this plugin and use it to do OCR scan.
 
 Features include:
 
